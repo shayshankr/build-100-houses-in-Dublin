@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Homes a Day | Dublin</title>
+
+<style>
+:root {
+  --bg: #f5f7f5;
+  --card: #ffffff;
+  --dark: #183c32;
+  --green: #287653;
+  --light: #e6f1e9;
+  --muted: #718078;
+  --border: #e3e9e4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: #25352e;
+  line-height: 1.6;
+}
+
+header {
+  background: var(--dark);
+  color: white;
+  padding: 65px 8%;
+}
+
+.tag {
+  color: #b9ddc4;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+header h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.08;
+  margin: 20px 0;
+  max-width: 700px;
+}
+
+header p {
+  color: #d2e1d8;
+  max-width: 620px;
+  font-size: 17px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
+.section-title {
+  font-size: 23px;
+  color: var(--dark);
+  margin: 38px 0 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 17px;
+  margin-top: -1px;
+}
+
+.card {
+  background: var(--card);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card small {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+.number {
+  color: var(--dark);
+  font-size: 36px;
+  font-weight: 750;
+  margin-top: 8px;
+}
+
+.subtext {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.progress-bg {
+  height: 12px;
+  background: #e8eee9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 18px 0 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 20px;
+  transition: width .5s;
+}
+
+.mission {
+  background: var(--light);
+  padding: 30px;
+  border-radius: 12px;
+  border-left: 5px solid var(--green);
+}
+
+.mission h2 {
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.mission p {
+  color: #52675a;
+}
+
+.entries {
+  display: grid;
+  gap: 14px;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 20px;
+}
+
+.entry-date {
+  color: var(--green);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.entry h3 {
+  color: var(--dark);
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.entry p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.entry-count {
+  display: inline-block;
+  background: var(--light);
+  color: var(--green);
+  font-weight: bold;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+.milestone {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.milestone-icon {
+  background: var(--light);
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.milestone h3 {
+  color: var(--dark);
+  font-size: 16px;
+}
+
+.milestone p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  background: var(--dark);
+  color: #d2e1d8;
+  text-align: center;
+  padding: 35px 20px;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header { padding: 48px 24px; }
+  .entry { grid-template-columns: 1fr; gap: 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="tag">A Personal Mission · Dublin, Ireland</div>
+  <h1>100 Homes.<br>Every Single Day.</h1>
+  <p>
+    A journey towards a better housing future for Dublin.
+    Documenting the research, ideas, people, planning and
+    daily actions that can contribute to building 100 homes
+    every day.
+  </p>
+</header>
+
+<main class="container">
+
+  <section class="mission">
+    <h2>The Mission</h2>
+    <p>
+      Dublin needs more homes. I want to understand the housing
+      challenge, explore practical solutions and work towards
+      a future where 100 homes can be delivered every day.
+      This is my public record of the journey, one day at a time.
+    </p>
+  </section>
+
+  <h2 class="section-title">The Progress Dashboard</h2>
+
+  <section class="stats">
+
+    <div class="card">
+      <small>Daily Target</small>
+      <div class="number">100</div>
+      <div class="subtext">Homes per day</div>
+    </div>
+
+    <div class="card">
+      <small>Latest Daily Progress</small>
+      <div class="number" id="daily">0</div>
+      <div class="subtext">Homes progressed</div>
+    </div>
+
+    <div class="card">
+      <small>Total Recorded Progress</small>
+      <div class="number" id="total">0</div>
+      <div class="subtext">Across all recorded days</div>
+    </div>
+
+    <div class="card">
+      <small>Days Documented</small>
+      <div class="number" id="days">0</div>
+      <div class="subtext">Days of consistent work</div>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Daily Target Tracker</h2>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;">
+      <strong>Latest progress towards 100 homes</strong>
+      <strong id="percentage">0%</strong>
+    </div>
+
+    <div class="progress-bg">
+      <div class="progress-fill" id="bar" style="width:0%"></div>
+    </div>
+
+    <p class="subtext" id="remaining">
+      100 homes remaining to reach the daily target.
+    </p>
+  </div>
+
+  <h2 class="section-title">My Daily Journey</h2>
+
+  <section class="entries" id="entries"></section>
+
+  <h2 class="section-title">Milestones</h2>
+
+  <section class="card" id="milestones"></section>
+
+  <h2 class="section-title">Why I Am Doing This</h2>
+
+  <section class="card">
+    <p>
+      I believe solving a large problem starts with understanding
+      it at ground level.
+    </p>
+    <br>
+    <p>
+      Housing is not just about constructing buildings. It involves
+      land, planning, finance, construction, technology, government,
+      infrastructure and people.
+    </p>
+    <br>
+    <p>
+      I am using this space to learn, experiment, connect ideas,
+      identify opportunities and document meaningful progress.
+    </p>
+    <br>
+    <h3 style="color:var(--green)">
+      100 homes a day. One mission. One step at a time.
+    </h3>
+  </section>
+
+</main>
+
+<footer>
+  <p>100 HOMES A DAY · DUBLIN, IRELAND</p>
+  <p style="margin-top:8px">
+    A personal journey towards a better housing future.
+  </p>
+  <p style="margin-top:15px">
+    Last updated: <span id="updated"></span>
+  </p>
+</footer>
+
+<script>
+
+// ==========================================
+// UPDATE YOUR DAILY PROGRESS HERE
+// Add the newest day at the TOP.
+// ==========================================
+
+const dailyLog = [
+
+  {
+    date: "2026-12-26",
+    homes: 0,
+    title: "The beginning",
+    work: "Started documenting my mission to understand Dublin's housing challenge and work towards the 100 homes a day goal."
+  }
+
+];
+
+// Add your milestones here.
+
+const milestones = [
+  {
+    title: "The mission begins",
+    description: "Created a public space to document the journey."
+  }
+];
+
+// ==========================================
+// DASHBOARD CALCULATIONS
+// ==========================================
+
+const latest = dailyLog[0] || { homes: 0 };
+
+const total = dailyLog.reduce(
+  (sum, item) => sum + item.homes, 0
+);
+
+const days = dailyLog.length;
+
+const percent = Math.min(
+  (latest.homes / 100) * 100, 100
+);
+
+document.getElementById("daily").textContent =
+  latest.homes;
+
+document.getElementById("total").textContent =
+  total;
+
+document.getElementById("days").textContent =
+  days;
+
+document.getElementById("percentage").textContent =
+  percent.toFixed(0) + "%";
+
+document.getElementById("bar").style.width =
+  percent + "%";
+
+document.getElementById("remaining").textContent =
+  Math.max(100 - latest.homes, 0) +
+  " homes remaining to reach the daily target.";
+
+document.getElementById("updated").textContent =
+  new Date().toLocaleDateString("en-IE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+// Daily activity
+
+document.getElementById("entries").innerHTML =
+  dailyLog.map(item => `
+    <div class="card entry">
+      <div class="entry-date">${item.date}</div>
+      <div>
+        <h3>${item.title}</h3>
+        <p>${item.work}</p>
+        <span class="entry-count">
+          ${item.homes} homes progressed
+        </span>
+      </div>
+    </div>
+  `).join("");
+
+// Milestones
+
+document.getElementById("milestones").innerHTML =
+  milestones.map(item => `
+    <div class="milestone">
+      <div class="milestone-icon">✓</div>
+      <div>
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+      </div>
+    </div>
+  `).join("");
+
+</script>
+
+</body>
+</html>
