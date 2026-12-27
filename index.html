@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Home in Dublin</title>
+<title>100 Houses in Dublin</title>
 
 <style>
 :root {
@@ -215,9 +215,9 @@ footer {
 
 <header>
   <div class="tag">A Personal Goal · Dublin, Ireland</div>
-  <h1>One Home.<br>Step by Step.</h1>
+  <h1>100 Houses.<br>Step by Step.</h1>
   <p>
-    I am working towards a house of my own in Dublin.
+    My final goal is to build or buy 100 houses in Dublin.
     This is where I record what I do each day to get there.
   </p>
 </header>
@@ -227,8 +227,9 @@ footer {
   <section class="mission">
     <h2>The Goal</h2>
     <p>
-      A house of my own in Dublin. Job searching, paid work, side
-      projects and research all count, because they help me fund it.
+      To build or buy 100 houses in Dublin. Job searching, paid work,
+      side projects and research all count as steps, because they help
+      me fund it.
     </p>
   </section>
 
@@ -238,8 +239,17 @@ footer {
 
     <div class="card">
       <small>The Goal</small>
-      <div class="number">1</div>
-      <div class="subtext">Home in Dublin</div>
+      <div class="number">100</div>
+      <div class="subtext">Houses in Dublin, built or bought</div>
+    </div>
+
+    <div class="card">
+      <small>Houses So Far</small>
+      <div class="number" id="total">0</div>
+      <div class="progress-bg">
+        <div class="progress-fill" id="bar" style="width:0%"></div>
+      </div>
+      <div class="subtext">Out of 100</div>
     </div>
 
     <div class="card">
@@ -262,21 +272,21 @@ footer {
 
   <section class="card">
     <p>
-      A home is a big goal. Writing down each day's work helps me
+      100 houses is a big goal. Writing down each day's work helps me
       stay consistent and see how far I have come.
     </p>
     <br>
     <h3 style="color:var(--green)">
-      One home. One step at a time.
+      100 houses. One step at a time.
     </h3>
   </section>
 
 </main>
 
 <footer>
-  <p>MY HOME IN DUBLIN</p>
+  <p>100 HOUSES IN DUBLIN</p>
   <p style="margin-top:8px">
-    A personal journey towards a house of my own.
+    A personal journey towards 100 houses in Dublin.
   </p>
   <p style="margin-top:15px">
     Last updated: <span id="updated"></span>
@@ -295,18 +305,19 @@ const dailyLog = [
   {
     date: "2026-12-27",
     title: "Research, job search and side work",
-    work: "Research day. Also worked on things that can help fund a home in Dublin: reviewed my LinkedIn posts for my job search in India, updated my student guide to living in Ireland, and did web work on a student accommodation map."
+    work: "Research day. Also worked on things that can help fund houses in Dublin: reviewed my LinkedIn posts for my job search in India, updated my student guide to living in Ireland, and did web work on a student accommodation map."
   },
 
   {
     date: "2026-12-26",
     title: "The beginning",
-    work: "Started documenting my journey towards a home in Dublin."
+    work: "Started documenting my journey towards 100 houses in Dublin."
   }
 
 ];
 
 // Add your milestones here.
+// When you build or buy a house, add "houses: 1" to that day's entry.
 
 const milestones = [
   {
@@ -320,6 +331,15 @@ const milestones = [
 // ==========================================
 
 const latest = dailyLog[0] || {};
+
+const total = dailyLog.reduce(
+  (sum, item) => sum + (item.houses || 0), 0
+);
+
+document.getElementById("total").textContent = total;
+
+document.getElementById("bar").style.width =
+  Math.min(total, 100) + "%";
 
 document.getElementById("days").textContent =
   dailyLog.length;

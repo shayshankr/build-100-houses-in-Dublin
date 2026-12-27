@@ -1,3 +1,3 @@
-# My Home in Dublin
+# 100 Houses in Dublin
 
-A daily log of my work towards a house of my own in Dublin.
+A daily log of my work towards building or buying 100 houses in Dublin.
