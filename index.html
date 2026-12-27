@@ -390,7 +390,8 @@ document.getElementById("remaining").textContent =
   " homes remaining to reach the daily target.";
 
 document.getElementById("updated").textContent =
-  new Date().toLocaleDateString("en-IE", {
+  (latest.date ? new Date(latest.date) : new Date()).toLocaleDateString("en-IE", {
+    timeZone: "UTC",
     day: "numeric",
     month: "long",
     year: "numeric"
