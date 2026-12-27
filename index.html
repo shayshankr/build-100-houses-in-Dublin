@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>100 Homes a Day | Dublin</title>
+<title>My Home in Dublin</title>
 
 <style>
 :root {
@@ -214,74 +214,41 @@ footer {
 <body>
 
 <header>
-  <div class="tag">A Personal Mission · Dublin, Ireland</div>
-  <h1>100 Homes.<br>Every Single Day.</h1>
+  <div class="tag">A Personal Goal · Dublin, Ireland</div>
+  <h1>One Home.<br>Step by Step.</h1>
   <p>
-    A journey towards a better housing future for Dublin.
-    Documenting the research, ideas, people, planning and
-    daily actions that can contribute to building 100 homes
-    every day.
+    I am working towards a house of my own in Dublin.
+    This is where I record what I do each day to get there.
   </p>
 </header>
 
 <main class="container">
 
   <section class="mission">
-    <h2>The Mission</h2>
+    <h2>The Goal</h2>
     <p>
-      Dublin needs more homes. I want to understand the housing
-      challenge, explore practical solutions and work towards
-      a future where 100 homes can be delivered every day.
-      This is my public record of the journey, one day at a time.
+      A house of my own in Dublin. Job searching, paid work, side
+      projects and research all count, because they help me fund it.
     </p>
   </section>
 
-  <h2 class="section-title">The Progress Dashboard</h2>
+  <h2 class="section-title">So Far</h2>
 
   <section class="stats">
 
     <div class="card">
-      <small>Daily Target</small>
-      <div class="number">100</div>
-      <div class="subtext">Homes per day</div>
-    </div>
-
-    <div class="card">
-      <small>Latest Daily Progress</small>
-      <div class="number" id="daily">0</div>
-      <div class="subtext">Homes progressed</div>
-    </div>
-
-    <div class="card">
-      <small>Total Recorded Progress</small>
-      <div class="number" id="total">0</div>
-      <div class="subtext">Across all recorded days</div>
+      <small>The Goal</small>
+      <div class="number">1</div>
+      <div class="subtext">Home in Dublin</div>
     </div>
 
     <div class="card">
       <small>Days Documented</small>
       <div class="number" id="days">0</div>
-      <div class="subtext">Days of consistent work</div>
+      <div class="subtext">Days recorded in the log</div>
     </div>
 
   </section>
-
-  <h2 class="section-title">Daily Target Tracker</h2>
-
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;gap:10px;">
-      <strong>Latest progress towards 100 homes</strong>
-      <strong id="percentage">0%</strong>
-    </div>
-
-    <div class="progress-bg">
-      <div class="progress-fill" id="bar" style="width:0%"></div>
-    </div>
-
-    <p class="subtext" id="remaining">
-      100 homes remaining to reach the daily target.
-    </p>
-  </div>
 
   <h2 class="section-title">My Daily Journey</h2>
 
@@ -295,32 +262,21 @@ footer {
 
   <section class="card">
     <p>
-      I believe solving a large problem starts with understanding
-      it at ground level.
-    </p>
-    <br>
-    <p>
-      Housing is not just about constructing buildings. It involves
-      land, planning, finance, construction, technology, government,
-      infrastructure and people.
-    </p>
-    <br>
-    <p>
-      I am using this space to learn, experiment, connect ideas,
-      identify opportunities and document meaningful progress.
+      A home is a big goal. Writing down each day's work helps me
+      stay consistent and see how far I have come.
     </p>
     <br>
     <h3 style="color:var(--green)">
-      100 homes a day. One mission. One step at a time.
+      One home. One step at a time.
     </h3>
   </section>
 
 </main>
 
 <footer>
-  <p>100 HOMES A DAY · DUBLIN, IRELAND</p>
+  <p>MY HOME IN DUBLIN</p>
   <p style="margin-top:8px">
-    A personal journey towards a better housing future.
+    A personal journey towards a house of my own.
   </p>
   <p style="margin-top:15px">
     Last updated: <span id="updated"></span>
@@ -338,16 +294,14 @@ const dailyLog = [
 
   {
     date: "2026-12-27",
-    homes: 0,
     title: "Research, job search and side work",
     work: "Research day. Also worked on things that can help fund a home in Dublin: reviewed my LinkedIn posts for my job search in India, updated my student guide to living in Ireland, and did web work on a student accommodation map."
   },
 
   {
     date: "2026-12-26",
-    homes: 0,
     title: "The beginning",
-    work: "Started documenting my mission to understand Dublin's housing challenge and work towards the 100 homes a day goal."
+    work: "Started documenting my journey towards a home in Dublin."
   }
 
 ];
@@ -356,7 +310,7 @@ const dailyLog = [
 
 const milestones = [
   {
-    title: "The mission begins",
+    title: "The journey begins",
     description: "Created a public space to document the journey."
   }
 ];
@@ -365,36 +319,10 @@ const milestones = [
 // DASHBOARD CALCULATIONS
 // ==========================================
 
-const latest = dailyLog[0] || { homes: 0 };
-
-const total = dailyLog.reduce(
-  (sum, item) => sum + item.homes, 0
-);
-
-const days = dailyLog.length;
-
-const percent = Math.min(
-  (latest.homes / 100) * 100, 100
-);
-
-document.getElementById("daily").textContent =
-  latest.homes;
-
-document.getElementById("total").textContent =
-  total;
+const latest = dailyLog[0] || {};
 
 document.getElementById("days").textContent =
-  days;
-
-document.getElementById("percentage").textContent =
-  percent.toFixed(0) + "%";
-
-document.getElementById("bar").style.width =
-  percent + "%";
-
-document.getElementById("remaining").textContent =
-  Math.max(100 - latest.homes, 0) +
-  " homes remaining to reach the daily target.";
+  dailyLog.length;
 
 document.getElementById("updated").textContent =
   (latest.date ? new Date(latest.date) : new Date()).toLocaleDateString("en-IE", {
@@ -413,9 +341,6 @@ document.getElementById("entries").innerHTML =
       <div>
         <h3>${item.title}</h3>
         <p>${item.work}</p>
-        <span class="entry-count">
-          ${item.homes} homes progressed
-        </span>
       </div>
     </div>
   `).join("");
